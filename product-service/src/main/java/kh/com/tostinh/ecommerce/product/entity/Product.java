@@ -1,31 +1,41 @@
+
 package kh.com.tostinh.ecommerce.product.entity;
 
+import java.math.BigDecimal;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "products")
 public class Product {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
 
-	@NotNull
-	@Column(nullable = false)
-	private String name_en;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	@NotNull
-	@Column(nullable = false)
-	private String name_kh;
+    @Column(nullable = false, unique = true, length = 100)
+    private String sku;
 
-	@NotNull
-	@Column(nullable = false)
-	private String description_en;
+    @Column(nullable = false, length = 255)
+    private String nameEn;
 
-	@NotNull
-	@Column(nullable = false)
-	private String description_kh;
+    @Column(nullable = false, length = 255)
+    private String nameKh;
 
-	@NotNull
-	@Column(nullable = false)
-	private BigDecimal price;
+    @Column(columnDefinition = "TEXT")
+    private String descriptionEn;
 
-	@NotNull
-	@Column(nullable = false)
-	private Integer quantity;
+    @Column(columnDefinition = "TEXT")
+    private String descriptionKh;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal price;
+
+    @Column(nullable = false)
+    private Integer quantity = 0;
 }
