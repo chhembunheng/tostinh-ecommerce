@@ -1,0 +1,14 @@
+$kind: http-request
+name: Reject deletion of an assigned category
+order: 28000
+method: DELETE
+url: '{{base_url}}/categories/{{child_category_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 409", () => {
+        if (!(pm.response.code === 409)) throw new Error("HTTP 409");
+    });

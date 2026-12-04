@@ -1,0 +1,22 @@
+$kind: http-request
+name: List a parent's child categories
+order: 22000
+method: GET
+url: '{{base_url}}/categories?parentId={{root_category_id}}&page=0&size=20'
+headers:
+  Accept: application/json, application/problem+json
+queryParams:
+  parentId: '{{root_category_id}}'
+  page: '0'
+  size: '20'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The edited child appears under its parent", () => {
+        if (!(pm.response.json().content.some(category => String(category.id) === pm.collectionVariables.get("child_category_id") && category.sortOrder === 8))) throw new Error("The edited child appears under its parent");
+    });

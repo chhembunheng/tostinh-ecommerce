@@ -1,0 +1,29 @@
+$kind: http-request
+name: Update category display order
+order: 20000
+method: PUT
+url: '{{base_url}}/categories/{{child_category_id}}'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "slug": "catalog-child-{{catalog_suffix}}",
+      "nameEn": "Coffee",
+      "nameKh": "កាហ្វេ",
+      "parentId": {{root_category_id}},
+      "sortOrder": 8
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The category sort order was updated", () => {
+        if (!(pm.response.json().sortOrder === 8)) throw new Error("The category sort order was updated");
+    });

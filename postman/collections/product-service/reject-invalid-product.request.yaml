@@ -1,0 +1,30 @@
+$kind: http-request
+name: Reject a missing slug
+order: 12000
+method: POST
+url: '{{base_url}}/products'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nameEn": "Sample coffee",
+      "nameKh": "កាហ្វេគំរូ",
+      "descriptionEn": "Bilingual catalog example.",
+      "descriptionKh": "ឧទាហរណ៍កាតាឡុកពីរភាសា។",
+      "taxClassId": {{tax_class_id}}
+    }
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test("HTTP 400", () => {
+        if (!(pm.response.code === 400)) throw new Error("HTTP 400");
+    });
+
+    pm.test("The Problem Details response identifies the slug", () => {
+        if (!(typeof pm.response.json().errors.slug === "string")) throw new Error("The Problem Details response identifies the slug");
+    });
+  language: text/javascript
+examples: ./.resources/reject-invalid-product.resources/examples/

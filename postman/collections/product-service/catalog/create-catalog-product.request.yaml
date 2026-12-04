@@ -1,0 +1,28 @@
+$kind: http-request
+name: Create a product for the catalog flow
+order: 23000
+method: POST
+url: '{{base_url}}/products'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "slug": "catalog-coffee-{{catalog_suffix}}",
+      "nameEn": "Coffee beans",
+      "nameKh": "គ្រាប់កាហ្វេ",
+      "descriptionEn": "Coffee with SKU options.",
+      "descriptionKh": "កាហ្វេដែលមានជម្រើស។",
+      "taxClassId": {{tax_class_id}}
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 201", () => {
+        if (!(pm.response.code === 201)) throw new Error("HTTP 201");
+    });
+
+    if (pm.response.code === 200 || pm.response.code === 201) pm.collectionVariables.set("catalog_product_id", String(pm.response.json().id));

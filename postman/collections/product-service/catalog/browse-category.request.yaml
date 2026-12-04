@@ -1,0 +1,21 @@
+$kind: http-request
+name: Browse products assigned to a category
+order: 27000
+method: GET
+url: '{{base_url}}/products?categoryId={{child_category_id}}'
+headers:
+  Accept: application/json, application/problem+json
+queryParams:
+  categoryId: '{{child_category_id}}'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The assigned product is in the category listing", () => {
+        if (!(pm.response.json().content.some(item => String(item.id) === pm.collectionVariables.get("catalog_product_id")))) throw new Error("The assigned product is in the category listing");
+    });
+examples: ./.resources/browse-category.resources/examples/

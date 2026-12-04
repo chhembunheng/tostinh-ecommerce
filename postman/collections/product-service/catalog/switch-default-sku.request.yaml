@@ -1,0 +1,34 @@
+$kind: http-request
+name: Replace variant options and make it the default
+order: 46000
+method: PUT
+url: '{{base_url}}/products/{{catalog_product_id}}/skus/{{variant_sku_id}}'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "skuCode": "CATALOG-{{catalog_suffix}}-VARIANT",
+      "defaultSku": true,
+      "active": true,
+      "options": [
+        {
+          "optionTypeId": {{color_type_id}},
+          "optionValueId": {{blue_value_id}}
+        }
+      ]
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The variant became default and its new option is returned", () => {
+        if (!(pm.response.json().defaultSku === true && String(pm.response.json().options[0].optionValueId) === pm.collectionVariables.get("blue_value_id"))) throw new Error("The variant became default and its new option is returned");
+    });
+examples: ./.resources/switch-default-sku.resources/examples/

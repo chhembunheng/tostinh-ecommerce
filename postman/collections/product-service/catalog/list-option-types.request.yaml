@@ -1,0 +1,21 @@
+$kind: http-request
+name: List available option types
+order: 33000
+method: GET
+url: '{{base_url}}/option-types?page=0&size=25'
+headers:
+  Accept: application/json, application/problem+json
+queryParams:
+  page: '0'
+  size: '25'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The list is paginated", () => {
+        if (!(pm.response.json().size === 25 && pm.response.json().totalElements >= 2)) throw new Error("The list is paginated");
+    });

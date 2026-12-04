@@ -1,0 +1,14 @@
+$kind: http-request
+name: Delete the option value that the variant no longer uses
+order: 52000
+method: DELETE
+url: '{{base_url}}/option-types/{{color_type_id}}/values/{{red_value_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 204", () => {
+        if (!(pm.response.code === 204)) throw new Error("HTTP 204");
+    });

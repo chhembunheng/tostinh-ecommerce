@@ -1,0 +1,39 @@
+$kind: http-example
+name: 201 Created
+request:
+  method: POST
+  url: '{{base_url}}/products'
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "slug": "sample-coffee-1796363775773",
+        "nameEn": "Sample coffee",
+        "nameKh": "កាហ្វេគំរូ",
+        "descriptionEn": "Bilingual catalog example.",
+        "descriptionKh": "ឧទាហរណ៍កាតាឡុកពីរភាសា។",
+        "taxClassId": 1
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+    Location: '{{base_url}}/products/1'
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "slug": "sample-coffee-1796363775773",
+        "nameEn": "Sample coffee",
+        "nameKh": "កាហ្វេគំរូ",
+        "descriptionEn": "Bilingual catalog example.",
+        "descriptionKh": "ឧទាហរណ៍កាតាឡុកពីរភាសា។",
+        "taxClassId": 1,
+        "status": "draft",
+        "createdAt": "2026-12-04T05:56:15.916097Z"
+      }
+order: 1000

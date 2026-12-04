@@ -1,0 +1,22 @@
+$kind: http-request
+name: List drafts with pagination
+order: 3000
+method: GET
+url: '{{base_url}}/products?status=draft&page=0&size=20'
+headers:
+  Accept: application/json, application/problem+json
+queryParams:
+  status: draft
+  page: '0'
+  size: '20'
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("Pagination and status filter are applied", () => {
+        if (!(pm.response.json().size === 20 && pm.response.json().page === 0 && pm.response.json().content.every(item => item.status === "draft"))) throw new Error("Pagination and status filter are applied");
+    });
+  language: text/javascript

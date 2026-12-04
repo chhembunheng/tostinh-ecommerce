@@ -1,0 +1,25 @@
+$kind: http-request
+name: Create a size option type
+order: 30000
+method: POST
+url: '{{base_url}}/option-types'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "size-{{catalog_suffix}}",
+      "nameEn": "Size",
+      "nameKh": "ទំហំ"
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 201", () => {
+        if (!(pm.response.code === 201)) throw new Error("HTTP 201");
+    });
+
+    if (pm.response.code === 200 || pm.response.code === 201) pm.collectionVariables.set("size_type_id", String(pm.response.json().id));

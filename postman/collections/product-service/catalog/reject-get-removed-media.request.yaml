@@ -1,0 +1,14 @@
+$kind: http-request
+name: Confirm the removed image is gone
+order: 62000
+method: GET
+url: '{{base_url}}/products/{{catalog_product_id}}/media/{{media_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 404", () => {
+        if (!(pm.response.code === 404)) throw new Error("HTTP 404");
+    });

@@ -1,0 +1,18 @@
+$kind: http-request
+name: Fetch an option value
+order: 36000
+method: GET
+url: '{{base_url}}/option-types/{{color_type_id}}/values/{{red_value_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The value belongs to the requested type", () => {
+        if (!(String(pm.response.json().optionTypeId) === pm.collectionVariables.get("color_type_id"))) throw new Error("The value belongs to the requested type");
+    });

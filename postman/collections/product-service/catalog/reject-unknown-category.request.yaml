@@ -1,0 +1,23 @@
+$kind: http-request
+name: Reject an unknown assignment
+order: 25000
+method: PUT
+url: '{{base_url}}/products/{{catalog_product_id}}/categories'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categoryIds": [
+        999999999
+      ]
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 422", () => {
+        if (!(pm.response.code === 422)) throw new Error("HTTP 422");
+    });

@@ -1,0 +1,25 @@
+$kind: http-request
+name: Create a blue option value
+order: 35000
+method: POST
+url: '{{base_url}}/option-types/{{color_type_id}}/values'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "blue",
+      "nameEn": "Blue",
+      "nameKh": "ខៀវ"
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 201", () => {
+        if (!(pm.response.code === 201)) throw new Error("HTTP 201");
+    });
+
+    if (pm.response.code === 200 || pm.response.code === 201) pm.collectionVariables.set("blue_value_id", String(pm.response.json().id));

@@ -1,0 +1,21 @@
+$kind: http-request
+name: List values for one option type
+order: 38000
+method: GET
+url: '{{base_url}}/option-types/{{color_type_id}}/values?page=0&size=20'
+headers:
+  Accept: application/json, application/problem+json
+queryParams:
+  page: '0'
+  size: '20'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("Both values belong to the requested type", () => {
+        if (!(pm.response.json().content.length === 2 && pm.response.json().content.every(value => String(value.optionTypeId) === pm.collectionVariables.get("color_type_id")))) throw new Error("Both values belong to the requested type");
+    });

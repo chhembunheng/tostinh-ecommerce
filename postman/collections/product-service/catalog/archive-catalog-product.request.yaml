@@ -1,0 +1,14 @@
+$kind: http-request
+name: Archive the catalog product after exercising the sample
+order: 66000
+method: DELETE
+url: '{{base_url}}/products/{{catalog_product_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 204", () => {
+        if (!(pm.response.code === 204)) throw new Error("HTTP 204");
+    });

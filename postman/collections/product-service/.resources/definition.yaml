@@ -1,0 +1,26 @@
+$kind: collection
+name: Product service sample
+description: Run against a local PostgreSQL demo. The collection creates a product, attaches an active default SKU, publishes the product,
+  and archives it. tax_class_id points to the shared tax_classes.id; 1 is the Standard tax class in a fresh demo database. The Catalog
+  folder continues with categories, assignments, option types, option values, variants, and media.
+variables:
+  base_url: http://127.0.0.1:8080
+  tax_class_id: '1'
+  product_id: ''
+  product_slug: ''
+  sku_code: ''
+  catalog_suffix: ''
+  root_category_id: ''
+  child_category_id: ''
+  catalog_product_id: ''
+  previous_sku_id: ''
+  color_type_id: ''
+  size_type_id: ''
+  red_value_id: ''
+  blue_value_id: ''
+  base_sku_id: ''
+  variant_sku_id: ''
+  media_id: ''
+  variant_media_id: ''
+auth:
+  type: noauth

@@ -1,0 +1,28 @@
+$kind: http-request
+name: Assign a category to a product
+order: 24000
+method: PUT
+url: '{{base_url}}/products/{{catalog_product_id}}/categories'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categoryIds": [
+        {{child_category_id}},
+        {{child_category_id}}
+      ]
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("Duplicate IDs resolve to one assignment", () => {
+        if (!(pm.response.json().length === 1 && String(pm.response.json()[0]) === pm.collectionVariables.get("child_category_id"))) throw new Error("Duplicate IDs resolve to one assignment");
+    });

@@ -1,0 +1,4 @@
+$kind: collection
+name: Complete catalog flow
+order: 15000
+description: Run after the product sample to manage categories, options, SKU combinations, and product media.

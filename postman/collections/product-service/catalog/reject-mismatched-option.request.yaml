@@ -1,0 +1,29 @@
+$kind: http-request
+name: Reject a value from another option type
+order: 40000
+method: POST
+url: '{{base_url}}/products/{{catalog_product_id}}/skus'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "skuCode": "CATALOG-{{catalog_suffix}}-INVALID",
+      "defaultSku": false,
+      "active": true,
+      "options": [
+        {
+          "optionTypeId": {{size_type_id}},
+          "optionValueId": {{red_value_id}}
+        }
+      ]
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 422", () => {
+        if (!(pm.response.code === 422)) throw new Error("HTTP 422");
+    });

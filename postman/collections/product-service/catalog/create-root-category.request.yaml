@@ -1,0 +1,35 @@
+$kind: http-request
+name: Create a root category
+order: 17000
+method: POST
+url: '{{base_url}}/categories'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "slug": "catalog-root-{{catalog_suffix}}",
+      "nameEn": "Beverages",
+      "nameKh": "ភេសជ្ជៈ",
+      "parentId": null,
+      "sortOrder": 0
+    }
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: |-
+    pm.collectionVariables.set("catalog_suffix", String(Date.now()));
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 201", () => {
+        if (!(pm.response.code === 201)) throw new Error("HTTP 201");
+    });
+
+    pm.test("Root has no parent", () => {
+        if (!(pm.response.json().parentId === null)) throw new Error("Root has no parent");
+    });
+
+    if (pm.response.code === 200 || pm.response.code === 201) pm.collectionVariables.set("root_category_id", String(pm.response.json().id));

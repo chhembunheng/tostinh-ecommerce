@@ -1,0 +1,19 @@
+$kind: http-request
+name: Archive the product
+order: 10000
+method: DELETE
+url: '{{base_url}}/products/{{product_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test("HTTP 204", () => {
+        if (!(pm.response.code === 204)) throw new Error("HTTP 204");
+    });
+
+    pm.test("The archive response has no body", () => {
+        if (!(pm.response.text() === '')) throw new Error("The archive response has no body");
+    });
+  language: text/javascript
+examples: ./.resources/archive-product.resources/examples/

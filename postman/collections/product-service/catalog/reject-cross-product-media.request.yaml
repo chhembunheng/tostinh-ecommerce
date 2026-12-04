@@ -1,0 +1,26 @@
+$kind: http-request
+name: Reject an image assigned through a different product's SKU
+order: 57000
+method: PUT
+url: '{{base_url}}/products/{{catalog_product_id}}/media/{{variant_media_id}}'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "skuId": {{previous_sku_id}},
+      "objectKey": "catalog/wrong.png",
+      "altEn": "Coffee bag",
+      "altKh": "កញ្ចប់កាហ្វេ",
+      "position": 2
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 422", () => {
+        if (!(pm.response.code === 422)) throw new Error("HTTP 422");
+    });
+examples: ./.resources/reject-cross-product-media.resources/examples/

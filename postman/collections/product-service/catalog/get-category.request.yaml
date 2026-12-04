@@ -1,0 +1,18 @@
+$kind: http-request
+name: Fetch a category
+order: 19000
+method: GET
+url: '{{base_url}}/categories/{{child_category_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The Khmer heading is persisted", () => {
+        if (!(pm.response.json().nameKh === "កាហ្វេ")) throw new Error("The Khmer heading is persisted");
+    });

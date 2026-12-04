@@ -1,0 +1,22 @@
+$kind: http-request
+name: Fetch the draft
+order: 4000
+method: GET
+url: '{{base_url}}/products/{{product_id}}'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("The product ID matches the created draft", () => {
+        if (!(String(pm.response.json().id) === pm.collectionVariables.get('product_id'))) throw new Error("The product ID matches the created draft");
+    });
+
+    pm.test("The saved Khmer name is present", () => {
+        if (!(pm.response.json().nameKh === "កាហ្វេគំរូ")) throw new Error("The saved Khmer name is present");
+    });
+  language: text/javascript

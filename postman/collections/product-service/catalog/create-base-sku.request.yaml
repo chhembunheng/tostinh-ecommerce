@@ -1,0 +1,26 @@
+$kind: http-request
+name: Create a simple default SKU
+order: 39000
+method: POST
+url: '{{base_url}}/products/{{catalog_product_id}}/skus'
+headers:
+  Accept: application/json, application/problem+json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "skuCode": "CATALOG-{{catalog_suffix}}-BASE",
+      "defaultSku": true,
+      "active": true,
+      "options": []
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 201", () => {
+        if (!(pm.response.code === 201)) throw new Error("HTTP 201");
+    });
+
+    if (pm.response.code === 200 || pm.response.code === 201) pm.collectionVariables.set("base_sku_id", String(pm.response.json().id));

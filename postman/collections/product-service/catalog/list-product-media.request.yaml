@@ -1,0 +1,18 @@
+$kind: http-request
+name: List images in position order
+order: 60000
+method: GET
+url: '{{base_url}}/products/{{catalog_product_id}}/media'
+headers:
+  Accept: application/json, application/problem+json
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test("HTTP 200", () => {
+        if (!(pm.response.code === 200)) throw new Error("HTTP 200");
+    });
+
+    pm.test("Images are sorted by position", () => {
+        if (!(pm.response.json().map(item => item.position).join() === "0,2")) throw new Error("Images are sorted by position");
+    });
