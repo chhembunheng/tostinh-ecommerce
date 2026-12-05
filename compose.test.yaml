@@ -1,0 +1,133 @@
+services:
+  postgres:
+    ports: !reset []
+  auth-service:
+    image: tostinh/auth-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_auth_test
+      TEST_DB_USERNAME: tostinh_auth
+      TEST_DB_PASSWORD: ${AUTH_DB_PASSWORD:?Set AUTH_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/auth:/workspace/auth-service/build/test-results
+  product-service:
+    image: tostinh/product-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_product_test
+      TEST_DB_USERNAME: tostinh_product
+      TEST_DB_PASSWORD: ${PRODUCT_DB_PASSWORD:?Set PRODUCT_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/product:/workspace/product-service/build/test-results
+  order-service:
+    image: tostinh/order-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_order_test
+      TEST_DB_USERNAME: tostinh_order
+      TEST_DB_PASSWORD: ${ORDER_DB_PASSWORD:?Set ORDER_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/order:/workspace/order-service/build/test-results
+  customer-service:
+    image: tostinh/customer-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_customer_test
+      TEST_DB_USERNAME: tostinh_customer
+      TEST_DB_PASSWORD: ${CUSTOMER_DB_PASSWORD:?Set CUSTOMER_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/customer:/workspace/customer-service/build/test-results
+  pricing-service:
+    image: tostinh/pricing-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_pricing_test
+      TEST_DB_USERNAME: tostinh_pricing
+      TEST_DB_PASSWORD: ${PRICING_DB_PASSWORD:?Set PRICING_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/pricing:/workspace/pricing-service/build/test-results
+  cart-service:
+    image: tostinh/cart-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_cart_test
+      TEST_DB_USERNAME: tostinh_cart
+      TEST_DB_PASSWORD: ${CART_DB_PASSWORD:?Set CART_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/cart:/workspace/cart-service/build/test-results
+  inventory-service:
+    image: tostinh/inventory-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_inventory_test
+      TEST_DB_USERNAME: tostinh_inventory
+      TEST_DB_PASSWORD: ${INVENTORY_DB_PASSWORD:?Set INVENTORY_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/inventory:/workspace/inventory-service/build/test-results
+  fulfillment-service:
+    image: tostinh/fulfillment-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_fulfillment_test
+      TEST_DB_USERNAME: tostinh_fulfillment
+      TEST_DB_PASSWORD: ${FULFILLMENT_DB_PASSWORD:?Set FULFILLMENT_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/fulfillment:/workspace/fulfillment-service/build/test-results
+  payment-service:
+    image: tostinh/payment-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_payment_test
+      TEST_DB_USERNAME: tostinh_payment
+      TEST_DB_PASSWORD: ${PAYMENT_DB_PASSWORD:?Set PAYMENT_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/payment:/workspace/payment-service/build/test-results
+  engagement-service:
+    image: tostinh/engagement-service:test
+    build:
+      target: test
+    profiles: [test]
+    restart: "no"
+    mem_limit: 1536m
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/tostinh_engagement_test
+      TEST_DB_USERNAME: tostinh_engagement
+      TEST_DB_PASSWORD: ${ENGAGEMENT_DB_PASSWORD:?Set ENGAGEMENT_DB_PASSWORD in .env}
+    volumes:
+      - ./.docker-test-results/engagement:/workspace/engagement-service/build/test-results

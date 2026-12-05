@@ -69,3 +69,9 @@ Persistence is implemented here. Implement or extend service-layer authorization
 ## Verification result
 
 56 tests passed across all ten service suites against isolated PostgreSQL 17.7 databases, with zero failures/errors/skipped tests. See verification.txt in the source package for per-service counts. Existing databases were not modified.
+
+## Docker and the updated guide
+
+Docker Compose and a Git-ignored local .env are configured. See DOCKER_SETUP.md for startup and isolated test commands. The replacement guide is tostinh-cambodia-system-flows-and-database-design.pdf. It covers the complete system flow, the Dara case study and all 52 physical tables across ten databases.
+
+56 tests passed across all ten services in Docker with zero failures/errors/skips. Database isolation passed for 10 logins / 20 databases. The non-root product runtime served HTTP 200 after Flyway startup.
