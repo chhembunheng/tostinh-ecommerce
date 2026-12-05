@@ -11,6 +11,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -34,14 +37,23 @@ public class TransferLine {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "transfer_id", nullable = false)
+    @NotNull
+    @Positive
     private Long transferId;
 
     // References product data in skus.id.
     @Column(name = "sku_id", nullable = false)
+    @NotNull
+    @Positive
     private Long skuId;
 
     @Column(name = "quantity", nullable = false)
+    @NotNull
     private Integer quantity;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

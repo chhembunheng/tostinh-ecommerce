@@ -14,6 +14,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -49,25 +52,38 @@ public class StockReservation {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     // References order data in order_lines.id.
     @Column(name = "order_line_id", nullable = false)
+    @NotNull
+    @Positive
     private Long orderLineId;
 
     @Column(name = "warehouse_id", nullable = false)
+    @NotNull
+    @Positive
     private Long warehouseId;
 
     @Column(name = "sku_id", nullable = false)
+    @NotNull
+    @Positive
     private Long skuId;
 
     @Column(name = "quantity", nullable = false)
+    @NotNull
     private Integer quantity;
 
     @ColumnDefault("0")
     @Column(name = "shipped_qty", nullable = false)
+    @NotNull
     private Integer shippedQty = 0;
 
     @ColumnDefault("0")
     @Column(name = "released_qty", nullable = false)
+    @NotNull
     private Integer releasedQty = 0;
 
     @Column(name = "expires_at")

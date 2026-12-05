@@ -13,6 +13,10 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -41,17 +45,25 @@ public class OrderStatusHistory {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "order_id", nullable = false)
+    @NotNull
+    @Positive
     private Long orderId;
 
     @Column(name = "from_status", columnDefinition = "text")
     private String fromStatus;
 
     @Column(name = "to_status", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String toStatus;
 
     // References auth data in staff_users.id.
     @Column(name = "actor_id")
+    @Positive
     private Long actorId;
 
     @Column(name = "reason", columnDefinition = "text")
@@ -61,6 +73,7 @@ public class OrderStatusHistory {
     @CreationTimestamp(source = SourceType.DB)
     @Setter(AccessLevel.NONE)
     @Column(name = "occurred_at", nullable = false, updatable = false)
+    @NotNull
     private Instant occurredAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

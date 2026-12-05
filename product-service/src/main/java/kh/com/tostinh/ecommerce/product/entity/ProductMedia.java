@@ -12,6 +12,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -39,22 +43,33 @@ public class ProductMedia {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "product_id", nullable = false)
+    @NotNull
+    @Positive
     private Long productId;
 
     @Column(name = "sku_id")
+    @Positive
     private Long skuId;
 
     @Column(name = "object_key", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String objectKey;
 
     @Column(name = "alt_en", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String altEn;
 
     @Column(name = "alt_kh", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String altKh;
 
     @Column(name = "position", nullable = false)
+    @NotNull
     private Integer position;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

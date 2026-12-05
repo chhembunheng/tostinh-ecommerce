@@ -13,6 +13,10 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -42,16 +46,26 @@ public class StockTransfer {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "transfer_no", nullable = false, unique = true, columnDefinition = "text")
+    @NotBlank
     private String transferNo;
 
     @Column(name = "source_id", nullable = false)
+    @NotNull
+    @Positive
     private Long sourceId;
 
     @Column(name = "destination_id", nullable = false)
+    @NotNull
+    @Positive
     private Long destinationId;
 
     @Column(name = "status", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String status;
 
     @ColumnDefault("now()")

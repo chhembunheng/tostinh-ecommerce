@@ -17,11 +17,13 @@ public interface ProductMapper {
     // CreateRequest DTO -> New Entity
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "version", ignore = true)
     @Mapping(target = "status", defaultValue = "draft")
     Product toEntity(ProductCreateRequest request);
 
     // UpdateRequest DTO -> Existing Entity (mutates entity in-place)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "version", ignore = true)
     void updateEntityFromDto(ProductUpdateRequest request, @MappingTarget Product product);
 }

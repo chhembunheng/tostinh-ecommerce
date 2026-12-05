@@ -12,6 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotNull;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -35,6 +36,7 @@ public class CartItem {
     private Key id;
 
     @Column(name = "quantity", nullable = false)
+    @NotNull
     private Integer quantity;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

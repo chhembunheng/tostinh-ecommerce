@@ -2,8 +2,6 @@ package kh.com.tostinh.ecommerce.customer.entity;
 
 import java.time.Instant;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,6 +10,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -40,22 +43,35 @@ public class Customer {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "email", nullable = false, columnDefinition = "text")
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
+    @Column(name = "email", columnDefinition = "text")
     private String email;
 
-    @JsonIgnore
-    @Column(name = "password_hash", nullable = false, columnDefinition = "text")
-    private String passwordHash;
+    @NotNull
+    @Positive
+    @Column(name = "auth_user_id", nullable = false, unique = true)
+    private Long authUserId;
+
+    @NotBlank
+    @Pattern(regexp = "\\+[1-9][0-9]{7,14}")
+    @Column(name = "phone", nullable = false, length = 16)
+    private String phone;
 
     @Column(name = "display_name", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String displayName;
 
-    @ColumnDefault("'en'")
+    @ColumnDefault("'km'")
     @Column(name = "locale", nullable = false, columnDefinition = "text")
-    private String locale = "en";
+    @NotBlank
+    private String locale = "km";
 
     @ColumnDefault("'active'")
     @Column(name = "status", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String status = "active";
 
     @ColumnDefault("now()")

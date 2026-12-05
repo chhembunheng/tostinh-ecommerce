@@ -11,6 +11,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -37,10 +41,17 @@ public class Sku {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "product_id", nullable = false)
+    @NotNull
+    @Positive
     private Long productId;
 
     @Column(name = "sku_code", nullable = false, unique = true, columnDefinition = "text")
+    @NotBlank
     private String skuCode;
 
     @Column(name = "barcode", unique = true, columnDefinition = "text")
@@ -52,10 +63,12 @@ public class Sku {
 
     @ColumnDefault("false")
     @Column(name = "is_default", nullable = false)
+    @NotNull
     private Boolean isDefault = false;
 
     @ColumnDefault("true")
     @Column(name = "active", nullable = false)
+    @NotNull
     private Boolean active = true;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

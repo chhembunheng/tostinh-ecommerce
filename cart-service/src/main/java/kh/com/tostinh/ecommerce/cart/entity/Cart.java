@@ -3,7 +3,6 @@ package kh.com.tostinh.ecommerce.cart.entity;
 import java.time.Instant;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,6 +11,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -47,8 +51,13 @@ public class Cart {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     // References customer data in customers.id.
     @Column(name = "customer_id")
+    @Positive
     private Long customerId;
 
     @JsonIgnore
@@ -56,11 +65,13 @@ public class Cart {
     private String guestTokenHash;
 
     // References pricing data in currencies.code.
-    @Column(name = "currency", nullable = false, length = 3, columnDefinition = "char(3)")
+    @Column(name = "currency", nullable = false, length = 3, columnDefinition = "varchar(3)")
+    @Pattern(regexp = "USD|KHR")
     private String currency;
 
     @ColumnDefault("'open'")
     @Column(name = "status", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String status = "open";
 
     @ColumnDefault("now()")
@@ -70,5 +81,6 @@ public class Cart {
     private Instant createdAt;
 
     @Column(name = "expires_at", nullable = false)
+    @NotNull
     private Instant expiresAt;
 }

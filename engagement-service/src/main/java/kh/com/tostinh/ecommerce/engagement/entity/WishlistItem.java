@@ -10,6 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotNull;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -40,6 +41,7 @@ public class WishlistItem {
     @CreationTimestamp(source = SourceType.DB)
     @Setter(AccessLevel.NONE)
     @Column(name = "added_at", nullable = false, updatable = false)
+    @NotNull
     private Instant addedAt;
 
     @Embeddable

@@ -12,6 +12,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -38,14 +41,23 @@ public class ShipmentLine {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "shipment_id", nullable = false)
+    @NotNull
+    @Positive
     private Long shipmentId;
 
     // References inventory data in stock_reservations.id.
     @Column(name = "reservation_id", nullable = false)
+    @NotNull
+    @Positive
     private Long reservationId;
 
     @Column(name = "quantity", nullable = false)
+    @NotNull
     private Integer quantity;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

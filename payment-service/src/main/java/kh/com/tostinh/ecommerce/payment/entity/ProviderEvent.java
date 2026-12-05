@@ -11,6 +11,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotNull;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -47,6 +48,7 @@ public class ProviderEvent {
     @CreationTimestamp(source = SourceType.DB)
     @Setter(AccessLevel.NONE)
     @Column(name = "received_at", nullable = false, updatable = false)
+    @NotNull
     private Instant receivedAt;
 
     @Column(name = "processed_at")

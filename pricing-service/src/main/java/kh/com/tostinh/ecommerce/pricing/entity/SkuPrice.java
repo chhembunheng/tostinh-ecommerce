@@ -10,6 +10,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -35,18 +40,27 @@ public class SkuPrice {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     // References product data in skus.id.
     @Column(name = "sku_id", nullable = false)
+    @NotNull
+    @Positive
     private Long skuId;
 
-    @Column(name = "currency", nullable = false, length = 3, columnDefinition = "char(3)")
+    @Column(name = "currency", nullable = false, length = 3, columnDefinition = "varchar(3)")
+    @Pattern(regexp = "USD|KHR")
     private String currency;
 
     @Column(name = "amount_minor", nullable = false)
+    @NotNull
     private Long amountMinor;
 
     @ColumnTransformer(read = "cast(valid_during as text)", write = "cast(? as tstzrange)")
     @Column(name = "valid_during", nullable = false, columnDefinition = "tstzrange")
+    @NotBlank
     private String validDuring;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

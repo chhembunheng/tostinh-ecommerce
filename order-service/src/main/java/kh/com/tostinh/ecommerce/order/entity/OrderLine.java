@@ -12,6 +12,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -40,39 +44,55 @@ public class OrderLine {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
+    @Column(name = "id", nullable = false, updatable = false)
     private Long id;
 
-    @Column(name = "order_id", nullable = false)
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
+    @Column(name = "order_id", nullable = false, updatable = false)
+    @NotNull
+    @Positive
     private Long orderId;
 
-    @Column(name = "line_no", nullable = false)
+    @Column(name = "line_no", nullable = false, updatable = false)
+    @NotNull
     private Integer lineNo;
 
     // References product data in skus.id.
-    @Column(name = "sku_id", nullable = false)
+    @Column(name = "sku_id", nullable = false, updatable = false)
+    @NotNull
+    @Positive
     private Long skuId;
 
-    @Column(name = "sku_code", nullable = false, columnDefinition = "text")
+    @Column(name = "sku_code", nullable = false, columnDefinition = "text", updatable = false)
+    @NotBlank
     private String skuCode;
 
-    @Column(name = "display_name", nullable = false, columnDefinition = "text")
+    @Column(name = "display_name", nullable = false, columnDefinition = "text", updatable = false)
+    @NotBlank
     private String displayName;
 
-    @Column(name = "quantity", nullable = false)
+    @Column(name = "quantity", nullable = false, updatable = false)
+    @NotNull
     private Integer quantity;
 
-    @Column(name = "unit_minor", nullable = false)
+    @Column(name = "unit_minor", nullable = false, updatable = false)
+    @NotNull
     private Long unitMinor;
 
     @ColumnDefault("0")
-    @Column(name = "discount_minor", nullable = false)
+    @Column(name = "discount_minor", nullable = false, updatable = false)
+    @NotNull
     private Long discountMinor = 0L;
 
-    @Column(name = "tax_rate_bps", nullable = false)
+    @Column(name = "tax_rate_bps", nullable = false, updatable = false)
+    @NotNull
     private Integer taxRateBps;
 
-    @Column(name = "tax_minor", nullable = false)
+    @Column(name = "tax_minor", nullable = false, updatable = false)
+    @NotNull
     private Long taxMinor;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

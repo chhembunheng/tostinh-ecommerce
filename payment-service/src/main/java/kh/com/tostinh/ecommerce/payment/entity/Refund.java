@@ -14,6 +14,10 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -44,26 +48,37 @@ public class Refund {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "capture_id", nullable = false)
+    @NotNull
+    @Positive
     private Long captureId;
 
     // References fulfillment data in returns.id.
     @Column(name = "return_id")
+    @Positive
     private Long returnId;
 
     @Column(name = "request_key", nullable = false, unique = true)
+    @NotNull
     private UUID requestKey;
 
     @Column(name = "provider_ref", columnDefinition = "text")
     private String providerRef;
 
     @Column(name = "amount_minor", nullable = false)
+    @NotNull
     private Long amountMinor;
 
     @Column(name = "state", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String state;
 
     @Column(name = "reason", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String reason;
 
     @ColumnDefault("now()")

@@ -12,6 +12,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -38,28 +43,43 @@ import org.hibernate.annotations.SourceType;
 @Setter
 public class PaymentAttempt {
 
+    @NotBlank
+    @Pattern(regexp = "cod|khqr")
+    @Column(name = "method", nullable = false, length = 10)
+    private String method = "cod";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     // References order data in orders.id.
     @Column(name = "order_id", nullable = false)
+    @NotNull
+    @Positive
     private Long orderId;
 
     @Column(name = "request_key", nullable = false, unique = true)
+    @NotNull
     private UUID requestKey;
 
     @Column(name = "provider", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String provider;
 
     @Column(name = "provider_ref", columnDefinition = "text")
     private String providerRef;
 
     @Column(name = "amount_minor", nullable = false)
+    @NotNull
     private Long amountMinor;
 
     @Column(name = "status", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String status;
 
     @ColumnDefault("now()")

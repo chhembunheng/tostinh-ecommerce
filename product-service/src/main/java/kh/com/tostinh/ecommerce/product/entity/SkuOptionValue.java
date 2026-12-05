@@ -13,6 +13,8 @@ import jakarta.persistence.JoinColumns;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -36,6 +38,8 @@ public class SkuOptionValue {
     private Key id;
 
     @Column(name = "option_value_id", nullable = false)
+    @NotNull
+    @Positive
     private Long optionValueId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

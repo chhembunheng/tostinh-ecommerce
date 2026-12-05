@@ -11,6 +11,9 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -36,22 +39,29 @@ public class CouponRedemption {
 
     @Id
     @Column(name = "order_id", nullable = false)
+    @NotNull
+    @Positive
     private Long orderId;
 
     // References pricing data in promotions.id.
     @Column(name = "promotion_id", nullable = false)
+    @NotNull
+    @Positive
     private Long promotionId;
 
     @Column(name = "code_snapshot", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String codeSnapshot;
 
     @Column(name = "amount_minor", nullable = false)
+    @NotNull
     private Long amountMinor;
 
     @ColumnDefault("now()")
     @CreationTimestamp(source = SourceType.DB)
     @Setter(AccessLevel.NONE)
     @Column(name = "redeemed_at", nullable = false, updatable = false)
+    @NotNull
     private Instant redeemedAt;
 
     @Column(name = "reversed_at")

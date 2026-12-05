@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotNull;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -43,14 +44,17 @@ public class StockLevel {
 
     @ColumnDefault("0")
     @Column(name = "on_hand", nullable = false)
+    @NotNull
     private Integer onHand = 0;
 
     @ColumnDefault("0")
     @Column(name = "reserved", nullable = false)
+    @NotNull
     private Integer reserved = 0;
 
     @ColumnDefault("0")
     @Column(name = "safety_stock", nullable = false)
+    @NotNull
     private Integer safetyStock = 0;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

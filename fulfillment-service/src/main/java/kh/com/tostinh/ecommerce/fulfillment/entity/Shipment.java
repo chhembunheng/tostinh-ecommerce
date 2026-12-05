@@ -10,6 +10,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -37,16 +41,25 @@ public class Shipment {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     // References order data in orders.id.
     @Column(name = "order_id", nullable = false)
+    @NotNull
+    @Positive
     private Long orderId;
 
     // References inventory data in warehouses.id.
     @Column(name = "warehouse_id", nullable = false)
+    @NotNull
+    @Positive
     private Long warehouseId;
 
     @ColumnDefault("'packed'")
     @Column(name = "status", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String status = "packed";
 
     @Column(name = "carrier", columnDefinition = "text")

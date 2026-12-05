@@ -14,6 +14,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -64,43 +68,61 @@ public class StockMovement {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Column(name = "operation_key", nullable = false, unique = true, columnDefinition = "text")
+    @NotBlank
     private String operationKey;
 
     @Column(name = "warehouse_id", nullable = false)
+    @NotNull
+    @Positive
     private Long warehouseId;
 
     @Column(name = "sku_id", nullable = false)
+    @NotNull
+    @Positive
     private Long skuId;
 
     @Column(name = "kind", nullable = false, columnDefinition = "text")
+    @NotBlank
     private String kind;
 
     @Column(name = "on_hand_delta", nullable = false)
+    @NotNull
     private Integer onHandDelta;
 
     @Column(name = "reserved_delta", nullable = false)
+    @NotNull
     private Integer reservedDelta;
 
     @Column(name = "reservation_id")
+    @Positive
     private Long reservationId;
 
     // References fulfillment data in shipment_lines.id.
     @Column(name = "shipment_line_id")
+    @Positive
     private Long shipmentLineId;
 
     @Column(name = "purchase_line_id")
+    @Positive
     private Long purchaseLineId;
 
     @Column(name = "transfer_line_id")
+    @Positive
     private Long transferLineId;
 
     // References fulfillment data in return_lines.id.
     @Column(name = "return_line_id")
+    @Positive
     private Long returnLineId;
 
     // References auth data in staff_users.id.
     @Column(name = "actor_id")
+    @Positive
     private Long actorId;
 
     @Column(name = "reason", columnDefinition = "text")
@@ -110,6 +132,7 @@ public class StockMovement {
     @CreationTimestamp(source = SourceType.DB)
     @Setter(AccessLevel.NONE)
     @Column(name = "occurred_at", nullable = false, updatable = false)
+    @NotNull
     private Instant occurredAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
