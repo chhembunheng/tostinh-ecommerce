@@ -40,7 +40,7 @@ Entities: {service}/src/main/java/kh/com/tostinh/ecommerce/{feature}/entity/
 Repositories: corresponding repository/ folder.
 Migration in every service: src/main/resources/db/migration/V1__create_cambodia_store.sql
 Tests in every service: src/test/java/kh/com/tostinh/ecommerce/{feature}/PersistenceModelTest.java
-Existing generated context tests remain. GenerateSchema.java and Gradle generateSchema export baseline Hibernate PostgreSQL DDL without a database connection. Review and preserve manually authored domain checks, range exclusions and supporting indexes when creating later migrations; export output is not automatically an upgrade migration.
+Existing context and persistence tests remain. Flyway versioned SQL migrations are the source of truth for schema changes, including domain checks, range exclusions and supporting indexes. Hibernate validates the mapped schema and does not create or update it.
 
 Flyway V1 is for NEW service databases. It has not been applied to your existing development or production databases. Existing installations need reviewed incremental data migrations, especially customer credentials, structured address references and shipping-rate keys. Never drop existing tables or enable automatic Flyway baseline to force this schema over data. PostgreSQL btree_gist is required by pricing's exclusion constraints; arrange extension installation with the database administrator if the service migration account lacks permission. No real tax rates, credentials or area records are seeded.
 

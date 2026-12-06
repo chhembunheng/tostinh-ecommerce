@@ -39,13 +39,3 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
-
-// Offline schema export for reviewing future migrations; never writes to a database.
-tasks.register('generateSchema', JavaExec) {
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'kh.com.tostinh.ecommerce.inventory.GenerateSchema'
-    def target = layout.buildDirectory.file('generated-schema.sql')
-    args target.get().asFile.absolutePath
-    doFirst { target.get().asFile.delete() }
-}
